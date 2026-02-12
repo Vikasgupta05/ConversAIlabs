@@ -1,0 +1,79 @@
+All the bugs are fixed:
+
+Task 1: Fix Login
+
+
+http://localhost:3000/auth/login
+Input:
+    {
+        "email": "vikas@gmail.com",
+        "password": "vikas123"
+    }
+
+Output:
+    {
+        "message": "OTP sent: 444133",
+        "loginSessionId": "ak3ldm"
+    }
+
+
+===============================================================================================================================
+
+Task 2: Fix OTP Verification
+  
+    http://localhost:3000/auth/verify-otp
+    Input:
+        {
+            "loginSessionId": "ak3ldm",
+            "otp": "444133"
+        }
+
+    Output:
+        {
+            "message": "OTP verified",
+            "sessionId": "ak3ldm"
+        }
+
+
+===============================================================================================================================
+
+
+Task 3: Fix Token Generation
+    
+    http://localhost:3000/auth/token
+    Input:
+        {
+            "email": "vikas@gmail.com",
+            "sessionId": "ak3ldm"
+        }
+  
+    Output:
+        {
+            "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InZpa2FzQGdtYWlsLmNvbSIsInNlc3Npb25JZCI6ImFrM2xkbSIsImlhdCI6MTc3MDg5NTgwNiwiZXhwIjoxNzcwODk3NjA2fQ.bPdGVkdCzGYaymWgN-CoIcBm_VK4nDPTG0NEw3kOfpA",
+            "expires_in": 1800
+        }
+
+
+===============================================================================================================================
+
+
+Task 4: Fix Protected Route Access
+  
+  http://localhost:3000/protected
+  Set Authorization : eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InZpa2FzQGdtYWlsLmNvbSIsInNlc3Npb25JZCI6ImFrM2xkbSIsImlhdCI6MTc3MDg5NTgwNiwiZXhwIjoxNzcwODk3NjA2fQ.bPdGVkdCzGYaymWgN-CoIcBm_VK4nDPTG0NEw3kOfpA  
+  Output:
+    {
+        "message": "Access granted",
+        "user": {
+            "email": "vikas@gmail.com",
+            "sessionId": "ak3ldm",
+            "iat": 1770895806,
+            "exp": 1770897606
+        },
+        "success_flag": "FLAG-dmlrYXNAZ21haWwuY29tX0NPTVBMRVRFRF9BU1NJR05NRU5U"
+    }
+
+
+
+ 
+    Thank you. Looking forward to your respons
